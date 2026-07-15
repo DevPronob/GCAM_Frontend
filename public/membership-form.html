@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCAM Membership Application Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-container {
+            padding: 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: #374151;
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f9fafb;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .radio-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            background: #f9fafb;
+            transition: all 0.3s ease;
+        }
+
+        .radio-label:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .radio-label input {
+            margin-right: 0.75rem;
+            width: 20px;
+            height: 20px;
+            accent-color: #667eea;
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin: 2.5rem 0 1.5rem;
+            padding-left: 1rem;
+            border-left: 4px solid #667eea;
+        }
+
+        .membership-type-section {
+            background: linear-gradient(to right, #f0f4ff, #f8faff);
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+            border: 2px solid #e1e8ff;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .info-box {
+            background: #fef3c7;
+            border: 1px solid #fde68a;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .info-box h4 {
+            color: #d97706;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .info-box p {
+            color: #92400e;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 640px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin: 1rem;
+                border-radius: 16px;
+            }
+
+            .header {
+                padding: 2rem 1rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .form-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>GCAM Membership Application</h1>
+            <p>Join the Garo Community Maryland and be part of our vibrant cultural family</p>
+        </div>
+
+        <div class="form-container">
+            <form action="https://formsubmit.co/contact@gcam.org" method="POST">
+                <input type="hidden" name="_subject" value="New GCAM Membership Application">
+                <input type="hidden" name="_template" value="box">
+                <input type="hidden" name="_next" value="https://gcam.org/thank-you">
+
+                <div class="section-title">Personal Information</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name <span class="required">*</span></label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name <span class="required">*</span></label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Street Address</label>
+                    <input type="text" id="address" name="address">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" name="city">
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State/Province</label>
+                        <input type="text" id="state" name="state">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="zipCode">ZIP/Postal Code</label>
+                        <input type="text" id="zipCode" name="zipCode">
+                    </div>
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <input type="text" id="country" name="country" value="United States">
+                    </div>
+                </div>
+
+                <div class="section-title">Membership Details</div>
+                <div class="membership-type-section">
+                    <label style="display: block; margin-bottom: 1rem; font-weight: 600; color: #374151;">Membership Type <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="membershipType" value="Individual" required>
+                            <span>Individual Membership</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="membershipType" value="Family">
+                            <span>Family Membership</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="membershipType" value="Student">
+                            <span>Student Membership</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="membershipType" value="Corporate">
+                            <span>Corporate Membership</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="section-title">Eligibility</div>
+                <div class="form-group">
+                    <label>I confirm that I meet one of the following eligibility criteria:</label>
+                    <div style="space-y: 0.75rem; margin-top: 0.5rem;">
+                        <label class="radio-label" style="margin-bottom: 0.75rem;">
+                            <input type="radio" name="eligibility" value="CumillaOrigin" required>
+                            <span>I am of Cumilla (Garo Hills) origin</span>
+                        </label>
+                        <label class="radio-label" style="margin-bottom: 0.75rem;">
+                            <input type="radio" name="eligibility" value="immediateFamily">
+                            <span>I am an immediate family member of a GCAM member</span>
+                        </label>
+                        <label class="radio-label" style="margin-bottom: 0.75rem;">
+                            <input type="radio" name="eligibility" value="supporter">
+                            <span>I am a supporter of GCAM and our cultural initiatives</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="section-title">Culturual Background</div>
+                <div class="form-group">
+                    <label for="culturalBackground">What is your cultural background within the Garo community?</label>
+                    <select id="culturalBackground" name="culturalBackground">
+                        <option value="">Please select...</option>
+                        <option value="Garo">Garo</option>
+                        <option value="GaroMoot">Garo Moot</option>
+                        <option value="GaroCistercian">Garo Cistercian</option>
+                        <option value="OtherGaro">Other Garo subgroup</option>
+                        <option value="Mixed">Mixed heritage</option>
+                        <option value="Learn">I'm learning about our heritage</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="language">Languages spoken in your home (Garo, English, others)</label>
+                    <input type="text" id="language" name="language" placeholder="E.g., Garo, English, Hindi, etc.">
+                </div>
+
+                <div class="section-title">Application Purpose</div>
+                <div class="form-group">
+                    <label for="whyJoin">Why do you want to join GCAM? <span class="required">*</span></label>
+                    <textarea id="whyJoin" name="whyJoin" required placeholder="Please tell us what motivates you to join our community and how GCAM aligns with your goals..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="howLearn">How did you learn about GCAM? <span class="required">*</span></label>
+                    <select id="howLearn" name="howLearn" required>
+                        <option value="">Please select...</option>
+                        <option value="SocialMedia">Social Media (Facebook, Instagram, etc.)</option>
+                        <option value="Friend">Friend or Family Member</option>
+                        <option value="Event">Previous GCAM Event</option>
+                        <option value="Advertisement">Advertisement or Website</option>
+                        <option value="Community">Community Newsletter</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="section-title">Membership Commitment</div>
+                <div class="form-group">
+                    <label>Are you willing to participate in GCAM activities and events? <span class="required">*</span></label>
+                    <div style="margin-top: 0.5rem;">
+                        <label class="radio-label" style="margin-bottom: 0.75rem;">
+                            <input type="radio" name="willingness" value="Yes" required>
+                            <span>Yes, I am committed to active participation</span>
+                        </label>
+                        <label class="radio-label" style="margin-bottom: 0.75rem;">
+                            <input type="radio" name="willingness" value="Sometimes">
+                            <span>I may participate in some events</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="willingness" value="Learning">
+                            <span>I am new and looking to learn</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h4>Dues Information</h4>
+                    <p>• Annual individual membership: $50</p>
+                    <p>• Family membership: $80</p>
+                    <p>• Student membership: $25</p>
+                    <p>• Corporate membership: $150</p>
+                    <p>• All fees are payable annually during our membership renewal period</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentMethod">Preferred Payment Method</label>
+                    <select id="paymentMethod" name="paymentMethod">
+                        <option value="">Select payment method...</option>
+                        <option value="CreditCard">Credit/Debit Card (via PayPal)</option>
+                        <option value="BankTransfer">Bank Transfer</option>
+                        <option value="Cash">Cash/Check (mail/in-person)</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="section-title">Emergency Contact</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="emergencyName">Contact Name</label>
+                        <input type="text" id="emergencyName" name="emergencyName">
+                    </div>
+                    <div class="form-group">
+                        <label for="emergencyPhone">Emergency Phone</label>
+                        <input type="tel" id="emergencyPhone" name="emergencyPhone">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Additional Notes or Comments</label>
+                    <textarea id="notes" name="notes" placeholder="Any special circumstances, dietary restrictions, accessibility needs, or other information we should know..."></textarea>
+                </div>
+
+                <div style="margin: 2rem 0; padding: 1.5rem; background: #f0fdf4; border: 1px solid #22c55e; border-radius: 12px;">
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                        <input type="checkbox" name="termsAccepted" required style="width: 20px; height: 20px; margin-right: 0.75rem;">
+                        <span>I agree to the GCAM <a href="#terms" style="color: #667eea; text-decoration: underline;">Terms of Membership</a> and <a href="#privacy" style="color: #667eea; text-decoration: underline;">Privacy Policy</a> <span class="required">*</span></span>
+                    </label>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Membership Application</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

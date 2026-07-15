@@ -1,0 +1,292 @@
+import React from "react";
+import BannerSection from "../../components/BannerSection";
+import CategorySection from "../../components/CategorySection";
+import { useAppSelector } from "../../redux/store";
+import {
+  ExternalLink,
+  Megaphone,
+  ArrowRight,
+  Users,
+  Calendar,
+  Image as ImageIcon,
+  FileText,
+  BadgeCheck,
+  Mail,
+  Phone,
+  MapPin,
+  HeartHandshake,
+  Sparkles,
+} from "lucide-react";
+import { Link } from "react-router-dom";
+
+const Home: React.FC = () => {
+  const { ads } = useAppSelector((state) => state.ads);
+  const { members } = useAppSelector((state) => state.members);
+  const { events } = useAppSelector((state) => state.events);
+  const { photos } = useAppSelector((state) => state.gallery);
+
+  const bannerAds = ads.filter((a) => a.type === "banner").slice(0, 1);
+  const cardAds = ads.filter((a) => a.type === "card").slice(0, 2);
+  const featuredMembers = members.slice(0, 4);
+  const upcomingEvents = [...events]
+    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+    .slice(0, 3);
+  const featuredPhotos = photos.slice(0, 3);
+
+  const formatDate = (date: string) =>
+    new Date(date).toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+
+  return (
+    <div className="space-y-0">
+      <BannerSection />
+      <CategorySection />
+
+      {bannerAds.length > 0 && (
+        <div className="w-full bg-slate-900 text-white py-6 border-y border-white/10 overflow-hidden relative">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(251,113,133,0.15),transparent)]" />
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                <Megaphone className="h-5 w-5 animate-pulse" />
+              </div>
+              <div>
+                <span className="text-xs font-semibold tracking-wider text-rose-500 uppercase">
+                  Community Sponsor
+                </span>
+                <h3 className="text-lg font-bold">{bannerAds[0].sponsorName}</h3>
+                <p className="text-xs text-slate-400 leading-normal max-w-xl">
+                  {bannerAds[0].description}
+                </p>
+              </div>
+            </div>
+            <a
+              href={bannerAds[0].link}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 px-5 py-2.5 text-xs font-bold text-white transition-all duration-300"
+            >
+              <span>Visit Sponsor website</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
+      )}
+
+      <section id="about" className="bg-white py-16 dark:bg-slate-900">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="rounded-3xl border border-slate-200/70 bg-slate-50 p-8 shadow-sm dark:border-slate-800 dark:bg-slate-950">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-rose-50 px-3 py-1 text-xs font-bold uppercase tracking-[0.24em] text-rose-600 dark:bg-rose-950/30 dark:text-rose-400">
+                <HeartHandshake className="h-4 w-4" /> Who We Are
+              </div>
+              <h2 className="text-3xl font-black text-slate-900 dark:text-white">
+                GCAM is building a stronger Cumilla community in Michigan.
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">
+                We celebrate unity, support families, and preserve Cumilla culture through festivals, gatherings, youth activities, and community outreach. Our mission is to make Michigan feel like home for every Garo family and every friend of our culture.
+              </p>
+              <div className="mt-8 grid gap-4 md:grid-cols-3">
+                {[
+                  { title: "Mission", text: "Promote Cumilla culture and heritage with pride and purpose." },
+                  { title: "History", text: "Rooted in shared migration stories and community care." },
+                  { title: "Leadership", text: "Trusted volunteers and elders guiding our programs with heart." },
+                ].map((item) => (
+                  <div key={item.title} className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                    <h3 className="text-sm font-black text-slate-900 dark:text-white">{item.title}</h3>
+                    <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{item.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-3xl bg-gradient-to-br from-teal-700 via-rose-700 to-amber-600 p-8 text-white shadow-lg">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-[0.24em]">
+                <Sparkles className="h-4 w-4" /> Our Values
+              </div>
+              <h3 className="text-2xl font-black">Unity, Community & Culture</h3>
+              <p className="mt-3 text-sm leading-7 text-white/85">
+                Every event, every welcome, and every program is designed to preserve our heritage while strengthening modern connections across Michigan.
+              </p>
+              <div className="mt-8 space-y-3">
+                {['Eid gatherings', 'Pohela Boishakh celebrations', 'Community service programs'].map((item) => (
+                  <div key={item} className="flex items-center gap-3 rounded-2xl border border-white/20 bg-white/10 px-4 py-3">
+                    <BadgeCheck className="h-5 w-5 text-amber-300" />
+                    <span className="text-sm font-semibold">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="membership" className="bg-slate-50 py-16 dark:bg-slate-950">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-8 lg:grid-cols-[1fr_0.9fr]">
+            <div className="rounded-3xl border border-slate-200/70 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="mb-5 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.24em] text-teal-600">
+                <Users className="h-4 w-4" /> Membership
+              </div>
+              <h2 className="text-3xl font-black text-slate-900 dark:text-white">Join the GCAM family</h2>
+              <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
+                Membership is open to individuals from Cumilla roots, close family members, and supporters who value the community’s growth and cultural mission.
+              </p>
+              <div className="mt-6 grid gap-4 md:grid-cols-2">
+                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
+                  <h3 className="text-sm font-black text-slate-900 dark:text-white">Eligibility</h3>
+                  <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Cumilla origin, immediate family, or supporters of GCAM and our initiatives.</p>
+                </div>
+                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
+                  <h3 className="text-sm font-black text-slate-900 dark:text-white">Fees</h3>
+                  <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Annual dues are kept modest and reviewed by the leadership team each year.</p>
+                </div>
+              </div>
+              <a
+                href="/membership-form.txt"
+                download
+                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-700"
+              >
+                <FileText className="h-4 w-4" /> Download Membership Form
+              </a>
+            </div>
+
+            <div className="rounded-3xl border border-slate-200/70 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="mb-5 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.24em] text-amber-600">
+                <Calendar className="h-4 w-4" /> Upcoming Events
+              </div>
+              <div className="space-y-4">
+                {upcomingEvents.map((event) => (
+                  <div key={event.id} className="flex gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 dark:bg-amber-950/30 dark:text-amber-300">
+                      <Calendar className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-black text-slate-900 dark:text-white">{event.title}</h3>
+                      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{formatDate(event.date)} • {event.time}</p>
+                      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{event.location}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <Link to="/events" className="mt-6 inline-flex items-center gap-1 text-sm font-bold text-rose-600 transition hover:gap-2">
+                Explore all events <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-16 dark:bg-slate-900">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-rose-50 px-3 py-1 text-xs font-bold uppercase tracking-[0.24em] text-rose-600 dark:bg-rose-950/30 dark:text-rose-400">
+                <Users className="h-4 w-4" /> Leadership & Members
+              </div>
+              <h2 className="text-3xl font-black text-slate-900 dark:text-white">Meet the people behind GCAM</h2>
+            </div>
+            <Link to="/members" className="text-sm font-bold text-teal-600 transition hover:text-teal-700">See full directory</Link>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            {featuredMembers.map((member) => (
+              <div key={member.id} className="overflow-hidden rounded-3xl border border-slate-200/70 bg-slate-50 shadow-sm dark:border-slate-800 dark:bg-slate-950">
+                <img src={member.image} alt={member.name} className="h-48 w-full object-cover" />
+                <div className="p-5">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-teal-600">{member.role}</p>
+                  <h3 className="mt-1 text-lg font-black text-slate-900 dark:text-white">{member.name}</h3>
+                  <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{member.bio}</p>
+                  <a href={`tel:${member.phone.replace(/[^0-9+]/g, "")}`} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-rose-600">
+                    <Phone className="h-4 w-4" /> {member.phone}
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-slate-50 py-16 dark:bg-slate-950">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold uppercase tracking-[0.24em] text-amber-600 dark:bg-amber-950/30 dark:text-amber-400">
+                <ImageIcon className="h-4 w-4" /> Gallery Highlights
+              </div>
+              <h2 className="text-3xl font-black text-slate-900 dark:text-white">Photos from previous activities</h2>
+            </div>
+            <Link to="/gallery" className="text-sm font-bold text-rose-600 transition hover:text-rose-700">Browse full gallery</Link>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {featuredPhotos.map((photo) => (
+              <div key={photo.id} className="overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <img src={photo.image} alt={photo.title} className="h-56 w-full object-cover" />
+                <div className="p-5">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-teal-600">{photo.category}</p>
+                  <h3 className="mt-1 text-lg font-black text-slate-900 dark:text-white">{photo.title}</h3>
+                  <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{photo.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-16 dark:bg-slate-900">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="rounded-3xl border border-slate-200/70 bg-slate-50 p-8 shadow-sm dark:border-slate-800 dark:bg-slate-950">
+              <div className="mb-5 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.24em] text-teal-600">
+                <Megaphone className="h-4 w-4" /> Advertisements
+              </div>
+              <h2 className="text-3xl font-black text-slate-900 dark:text-white">Support local businesses that support GCAM</h2>
+              <div className="mt-6 space-y-4">
+                {cardAds.map((ad) => (
+                  <div key={ad.id} className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                    <img src={ad.image} alt={ad.sponsorName} className="h-16 w-16 rounded-2xl object-cover" />
+                    <div className="flex-1">
+                      <h3 className="text-sm font-black text-slate-900 dark:text-white">{ad.sponsorName}</h3>
+                      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{ad.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <Link to="/sponsors" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-rose-600 transition hover:gap-3">
+                View all sponsorships <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-700 p-8 text-white shadow-lg">
+              <div className="mb-5 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.24em] text-amber-300">
+                <Mail className="h-4 w-4" /> Contact GCAM
+              </div>
+              <h2 className="text-3xl font-black">Reach out anytime</h2>
+              <p className="mt-3 text-sm leading-7 text-slate-300">
+                Whether you want to join, volunteer, sponsor, or simply say hello, the GCAM team is ready to connect.
+              </p>
+              <div className="mt-8 space-y-4">
+                <a href="mailto:contact@gcam.org" className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-4">
+                  <Mail className="h-5 w-5 text-amber-300" />
+                  <span className="text-sm font-semibold">contact@gcam.org</span>
+                </a>
+                <a href="tel:+12405550199" className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-4">
+                  <Phone className="h-5 w-5 text-teal-300" />
+                  <span className="text-sm font-semibold">+1 (240) 555-0199</span>
+                </a>
+                <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-4">
+                  <MapPin className="h-5 w-5 text-rose-300" />
+                  <span className="text-sm font-semibold">Silver Spring, Maryland</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Home;
